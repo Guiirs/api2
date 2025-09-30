@@ -1,0 +1,35 @@
+<section id="register-section" class="auth-section">
+    <div class="auth-container">
+        <div class="auth-left">
+            <h2>Olá, Amigo!</h2>
+            <p>Insira seus dados pessoais para começar sua jornada conosco.</p>
+            <button data-navigate="login">Entrar</button>
+        </div>
+        <div class="auth-right">
+            <h2>Criar Conta</h2>
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <input type="text" id="reg-username" name="username" placeholder="Usuário" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" name="password" placeholder="Senha" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" name="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-nome" name="nome" placeholder="Nome">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="reg-sobrenome" name="sobrenome" placeholder="Sobrenome">
+                </div>
+               <div class="checkbox-group">
+                <input type="checkbox" id="terms-checkbox" name="terms" value="accepted">
+                <label for="terms-checkbox">Eu li e aceito os termos de uso.</label>
+                </div>
+                <button type="submit" class="auth-button primary">Registrar</button>
+            </form>
+            <div id="register-message" class="auth-message"></div>
+        </div>
+    </div>
+</section>

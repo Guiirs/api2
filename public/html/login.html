@@ -1,0 +1,21 @@
+<div class="auth-container">
+    <div class="auth-left">
+        <h2>Bem-vindo de Volta!</h2>
+        <p>Para se manter conectado conosco, por favor, faça o login com suas informações pessoais.</p>
+        <button data-navigate="register">Não tem uma conta? Registre-se</button>
+    </div>
+    <div class="auth-right">
+        <h2>Login</h2>
+        <form id="login-form" class="auth-form">
+            <div class="input-group">
+                <input type="text" id="username" name="username" placeholder="Usuário" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder="Senha" required>
+            </div>
+            <a href="#" data-navigate="forgot-password" class="forgot-password-link">Esqueceu sua senha?</a>
+            <button type="submit" class="auth-button primary">Entrar</button>
+            <div id="login-message" class="auth-message"></div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Placas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header id="main-header" class="main-header" style="display: none;">
+        <div class="header-content">
+            <div class="logo">
+                <img src="img/logo 244.png" alt="Logo" class="logo-img">
+                <span>Gerenciador de Placas</span>
+            </div>
+            <div class="header-actions">
+                <button id="add-placa-btn" class="add-placa-btn">+ Adicionar Nova Placa</button>
+                <div id="user-menu-trigger" class="user-menu-trigger">
+                    <span id="username-display">Usuário</span>
+                    <img src="https://i.imgur.com/V2s622d.png" alt="Avatar" id="user-avatar-icon">
+                    <span class="arrow-icon">▼</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="user-popup-menu" class="user-popup">
+        <div class="popup-header">
+            <img src="https://i.imgur.com/V2s622d.png" alt="Avatar" id="user-avatar-popup">
+            <div class="user-info">
+                <h4 id="username-popup">Nome do Usuário</h4>
+                <p id="email-popup">email@exemplo.com</p>
+            </div>
+        </div>
+        <ul class="popup-options">
+            <li><button id="edit-profile-btn" data-navigate="user"><span>Editar Perfil</span></button></li>
+            <li><button id="logout-btn-popup"><span>Sair da Conta</span></button></li>
+        </ul>
+    </div>
+
+    <main id="content-container"></main>
+    
+    <button id="theme-toggle-btn" class="theme-toggle-btn">🌙</button>
+    <div id="status-message"></div>
+    
+    <div id="add-modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <section id="add-placa">
+                <h3>Adicionar Placa</h3>
+                <form id="add-form">
+                    <input type="text" id="add-numero-placa" name="numero_placa" placeholder="Numeração da Placa" required>
+                    <input type="text" id="add-coordenadas" name="coordenadas" placeholder="Coordenadas" required>
+                    <input type="text" id="add-nomeDaRua" name="nomeDaRua" placeholder="Nome da Rua" required>
+                    <input type="text" id="add-tamanho" name="tamanho" placeholder="Tamanho" required>
+                    <input type="url" id="add-imagem" name="imagem" placeholder="URL da Imagem">
+                    
+                    <select id="add-regiao" name="regiao" required>
+                        <option value="" disabled selected>Selecione uma Região</option>
+                    </select>
+                    
+                    <button type="submit">Adicionar Placa</button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <div id="edit-modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <section id="update-placa">
+                <h3>Atualizar Placa</h3>
+                <form id="update-form">
+                    <input type="hidden" id="update-id" name="id">
+                    <input type="text" id="update-numero-placa" name="numero_placa" placeholder="Numeração da Placa" required>
+                    <input type="text" id="update-id-placa" name="id_placa" placeholder="ID Gerado" readonly>
+                    <input type="text" id="update-coordenadas" name="coordenadas" placeholder="Coordenadas" required>
+                    <input type="text" id="update-nomeDaRua" name="nomeDaRua" placeholder="Nome da Rua" required>
+                    <input type="text" id="update-tamanho" name="tamanho" placeholder="Tamanho" required>
+                    <input type="url" id="update-imagem" name="imagem" placeholder="URL da Imagem">
+                    
+                    <select id="update-regiao" name="regiao" required>
+                        <option value="" disabled>Selecione uma Região</option>
+                    </select>
+                    
+                    <button type="submit">Salvar Atualização</button>
+                    <button type="button" id="cancel-update">Cancelar</button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <div id="success-popup" class="modal-overlay">
+        <div class="modal-content">
+            <div class="success-icon">&#10004;</div>
+            <h3>Sucesso!</h3>
+            <p id="success-popup-message">Sua operação foi concluída com sucesso.</p>
+            <button id="success-popup-ok-btn">OK</button>
+        </div>
+    </div>
+    
+    <div id="error-popup" class="modal-overlay">
+        <div class="modal-content">
+            <div class="error-icon">&times;</div>
+            <h3>Erro!</h3>
+            <p id="error-popup-message">Ocorreu um erro inesperado.</p>
+            <button id="error-popup-ok-btn">OK</button>
+        </div>
+    </div>
+    
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>

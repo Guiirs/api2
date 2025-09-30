@@ -1,0 +1,711 @@
+/* --- Importação da fonte Poppins --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- Variáveis de Estilo (Tema Claro) --- */
+:root {
+    --primary-color: #ff0000;
+    --secondary-color: #e9ecef;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #574949;
+    --input-border: #ced4da;
+    --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* --- Variáveis de Estilo (Tema Escuro) --- */
+.dark-theme {
+    --primary-color: #ff2121;
+    --secondary-color: #444;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --text-color: #f0f0f0;
+    --input-border: #555;
+    --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+}
+
+/* --- Estilos Gerais da Aplicação --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    padding-top: 70px; /* Adicionado: Espaço para o cabeçalho fixo não cobrir o conteúdo */
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px); /* Adicionado: Ajusta a altura para descontar o cabeçalho */
+    width: 100%;
+}
+
+.theme-toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border: 1px solid var(--input-border);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--box-shadow);
+    z-index: 1000;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1, h2, h3 {
+    color: var(--text-color);
+}
+
+/* --- Estilos dos Formulários e Botões (padrão) --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.25);
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    color: white;
+    background-color: var(--primary-color);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#cancel-update {
+    background-color: #6c757d;
+}
+
+/* --- Estilos do Layout de Autenticação de Dois Painéis --- */
+.auth-container {
+    display: flex;
+    background-color: var(--card-background);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+    min-height: 400px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+/* ... (todos os seus outros estilos de .auth-left, .auth-right, etc. devem estar aqui) ... */
+
+/* --- Layout da Dashboard --- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.placas-principal {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    background-color: var(--card-background);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+}
+
+.regiao-area, .adicionar-placas-area {
+    background-color: var(--card-background);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+}
+
+.regiao-area {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.adicionar-placas-area {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* --- Lista de Placas --- */
+#placas-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.placa-card {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 15px;
+    width: 220px;
+    box-shadow: var(--box-shadow);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.placa-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+.placa-card img {
+    max-width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.placa-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+}
+
+.placa-card p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.card-actions {
+    margin-top: auto;
+    padding-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+/* ... (outros estilos de card actions que você já tem) ... */
+
+/* --- Responsividade --- */
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+    .placas-principal, .regiao-area, .adicionar-placas-area {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+/* --- Estilos da Paginação --- */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--input-border);
+    gap: 15px;
+}
+
+.pagination-btn {
+    padding: 8px 16px;
+    max-width: 120px;
+}
+
+.pagination-btn:disabled {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-weight: 600;
+    user-select: none;
+}
+
+/* --- Estilos do Menu Retrátil --- */
+.retractable .retractable-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--input-border);
+}
+
+.retractable .arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.retractable-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.retractable.active .retractable-content {
+    max-height: 500px;
+    transition: max-height 0.5s ease-in;
+}
+
+.retractable.active .arrow-icon {
+    transform: rotate(180deg);
+}
+
+/* --- Estilos do Cabeçalho e Menu do Usuário --- */
+.main-header {
+    background-color: var(--card-background);
+    box-shadow: var(--box-shadow);
+    padding: 0 40px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    box-sizing: border-box;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.user-menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
+}
+
+.user-menu-trigger:hover {
+    background-color: var(--secondary-color);
+}
+
+#user-avatar-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-popup {
+    position: fixed;
+    top: 80px;
+    right: 40px;
+    width: 300px;
+    background-color: var(--card-background);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    z-index: 1002;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease-out;
+}
+
+.user-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+#user-avatar-popup {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.popup-header h4 {
+    margin: 0;
+    color: var(--text-color);
+}
+
+.popup-header p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.popup-options {
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+}
+
+.popup-options li button {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    text-align: left;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.popup-options li button:hover {
+    background-color: var(--secondary-color);
+}
+
+/* --- Estilos do Layout de Autenticação de Dois Painéis --- */
+.auth-container {
+    display: flex; /* Esta é a linha mais importante! Ela cria as duas colunas. */
+    background-color: var(--card-background);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+    min-height: 400px;
+}
+
+.auth-left {
+    flex: 1; /* Faz esta div ocupar metade do espaço */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+    background-image: linear-gradient(135deg, var(--primary-color), #2b0101); /* Ajustado para seu tema vermelho */
+}
+
+.auth-right {
+    flex: 1; /* Faz esta div ocupar a outra metade */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+button.secondary {
+    background-color: #6c757d; /* Cinza */
+}
+
+button.secondary:hover {
+    background-color: #5a6268;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 50px; /* Ajuste a altura conforme necessário */
+    margin-right: 15px; /* Espaço entre a logo e o texto */
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* --- Estilos do Botão "Adicionar Placa" no Cabeçalho --- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.add-placa-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    max-width: none;
+    width: auto;
+}
+
+/* --- Estilos Genéricos do Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    max-width: initial;
+    width: auto;
+}
+
+.modal-content form input,
+.modal-content form button {
+    max-width: 100%;
+}
+
+/* Estilos para o Pop-up de Sucesso */
+.success-icon {
+    font-size: 48px;
+    color: #28a745; /* Verde sucesso */
+    margin-bottom: 15px;
+    border: 3px solid #28a745;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#success-popup .modal-content {
+    text-align: center;
+    padding: 30px;
+}
+
+#success-popup h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+#success-popup p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+#success-popup button {
+    padding: 10px 30px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+#success-popup button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Estilos do Dropdown (Select) --- */
+select {
+    /* --- Estilo Base (igual ao input) --- */
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+    /* --- Customização da Seta --- */
+    /* Remove a seta padrão do navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    
+    /* Adiciona a nossa seta customizada (SVG) */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem; /* Garante que o texto não fique embaixo da seta */
+}
+
+/* Estilo ao focar no dropdown */
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.25);
+}
+
+/* Estilo das opções dentro do dropdown */
+select option {
+    background-color: var(--card-background);
+    color: var(--text-color);
+}
+
+/* Cor da primeira opção desabilitada ("Selecione uma Região") */
+select option:disabled {
+    color: #999;
+}
+
+/* Ajusta a cor da seta para o tema escuro */
+.dark-theme select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f0f0f0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* Aplica o max-width correto dentro de modais */
+.modal-content form select {
+    max-width: 100%;
+}
+
+/* css/style.css */
+
+/* ... (resto do seu CSS) ... */
+
+/* Estilos para o Pop-up de Erro */
+.error-icon {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--primary-color); /* Usa sua cor primária (vermelho) */
+    margin-bottom: 15px;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1;
+}
+
+#error-popup .modal-content {
+    text-align: center;
+    padding: 30px;
+}
+
+#error-popup h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+#error-popup p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+#error-popup button {
+    padding: 10px 30px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+#error-popup button:hover {
+    opacity: 0.9;
+}
